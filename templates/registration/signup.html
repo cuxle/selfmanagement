@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户注册 - 富兰克林十三条美德</title>
+    <style>
+        /* 全局样式 */
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        
+        /* 容器样式 */
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-top: 50px;
+        }
+        
+        /* 标题样式 */
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 28px;
+        }
+        
+        /* 表单样式 */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        label {
+            font-weight: 500;
+            color: #555;
+            font-size: 16px;
+        }
+        
+        input {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        /* 错误信息样式 */
+        .error-message {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        .form-group.error input {
+            border-color: #e74c3c;
+        }
+        
+        /* 帮助文本样式 */
+        .help-text {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        /* 按钮样式 */
+        .submit-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background: #2980b9;
+        }
+        
+        /* 链接样式 */
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+        
+        .login-link a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+                margin-top: 20px;
+            }
+            
+            h2 {
+                font-size: 24px;
+            }
+            
+            input, .submit-btn {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>用户注册</h2>
+        <form method="post">
+            {% csrf_token %}
+            
+            <!-- 用户名字段 -->
+            <div class="form-group {% if form.username.errors %}error{% endif %}">
+                <label for="id_username">用户名</label>
+                <input type="text" id="id_username" name="username" required value="{{ form.username.value|default:'' }}">
+                {% if form.username.errors %}
+                    <div class="error-message">{% for error in form.username.errors %}{{ error }}{% endfor %}</div>
+                {% endif %}
+                <div class="help-text">必填，150个字符或更少。只允许字母、数字和 @/./+/-/_</div>
+            </div>
+            
+            <!-- 邮箱字段 -->
+            <div class="form-group {% if form.email.errors %}error{% endif %}">
+                <label for="id_email">邮箱</label>
+                <input type="email" id="id_email" name="email" value="{{ form.email.value|default:'' }}">
+                {% if form.email.errors %}
+                    <div class="error-message">{% for error in form.email.errors %}{{ error }}{% endfor %}</div>
+                {% endif %}
+                <div class="help-text">必填，请输入有效的邮箱地址</div>
+            </div>
+            
+            <!-- 密码字段 -->
+            <div class="form-group {% if form.password1.errors %}error{% endif %}">
+                <label for="id_password1">密码</label>
+                <input type="password" id="id_password1" name="password1" required>
+                {% if form.password1.errors %}
+                    <div class="error-message">{% for error in form.password1.errors %}{{ error }}{% endfor %}</div>
+                {% endif %}
+                <div class="help-text">
+                    <ul>
+                        <li>您的密码不能太短，至少包含 8 个字符</li>
+                        <li>您的密码不能只是数字</li>
+                        <li>您的密码不能太常见</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- 确认密码字段 -->
+            <div class="form-group {% if form.password2.errors %}error{% endif %}">
+                <label for="id_password2">确认密码</label>
+                <input type="password" id="id_password2" name="password2" required>
+                {% if form.password2.errors %}
+                    <div class="error-message">{% for error in form.password2.errors %}{{ error }}{% endfor %}</div>
+                {% endif %}
+                <div class="help-text">请再次输入密码进行确认</div>
+            </div>
+            
+            <!-- 提交按钮 -->
+            <button type="submit" class="submit-btn">注册</button>
+        </form>
+        
+        <!-- 登录链接 -->
+        <div class="login-link">
+            已有账号？<a href="{% url 'login' %}">立即登录</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户主页</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h2 {
+            color: #333;
+        }
+        .user-info {
+            background-color: #f0f8ff;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        .logout {
+            margin-top: 20px;
+        }
+        button {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+        button:hover {
+            background-color: #d32f2f;
+        }
+        /* 头部导航栏 */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            font-size: 24px;
+            margin: 0;
+            color: #333;
+        }
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #3498db;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: #2980b9;
+            text-decoration: none;
+        }
+        .nav-links .home-link {
+            color: #2ecc71;
+        }
+        .nav-links .home-link:hover {
+            color: #27ae60;
+        }
+        .logout-form {
+            margin: 0;
+        }
+        .logout-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        .logout-btn:hover {
+            background: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航栏 -->
+    <header class="header">
+        <h1>用户主页</h1>
+        <div class="nav-links">
+            <a href="{% url 'home' %}" class="home-link">首页</a>
+            <a href="{% url 'dashboard' %}">富兰克林美德</a>
+            <a href="{% url 'human_nature_dashboard' %}">人性的弱点</a>
+            <a href="{% url 'profile' %}">个人资料</a>
+            <form method="post" action="{% url 'logout' %}" class="logout-form">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">退出登录</button>
+            </form>
+        </div>
+    </header>
+    
+    <h2>欢迎回来!</h2>
+    <div class="user-info">
+        <p><strong>用户名:</strong> {{ user.username }}</p>
+        <p><strong>邮箱:</strong> {{ user.email|default:"未设置" }}</p>
+        <p>您已成功登录系统。</p>
+    </div>
+</body>
+</html>

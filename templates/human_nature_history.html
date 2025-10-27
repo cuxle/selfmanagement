@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人性的弱点 - 实践历史</title>
+    <style>
+        /* 全局样式 */
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        
+        /* 头部导航栏 */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid #e9ecef;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            color: #2c3e50;
+            margin: 0;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #3498db;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #2980b9;
+        }
+        
+        .nav-links .home-link {
+            color: #2ecc71;
+        }
+        
+        .nav-links .home-link:hover {
+            color: #27ae60;
+        }
+        
+        .logout-form {
+            margin: 0;
+        }
+        
+        .logout-btn {
+            background: none;
+            border: none;
+            color: #3498db;
+            font-weight: 500;
+            cursor: pointer;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        
+        .logout-btn:hover {
+            color: #2980b9;
+        }
+        
+        /* 页面标题 */
+        .page-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        /* 历史记录容器 */
+        .history-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        /* 每日记录卡片 */
+        .daily-record {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .daily-record:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        
+        .date-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        /* 进度条 */
+        .progress-container {
+            margin-bottom: 20px;
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .progress-label {
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .progress-percentage {
+            font-weight: 600;
+            color: #4a6fa5;
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background: #e9ecef;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #4a6fa5;
+            border-radius: 6px;
+            transition: width 0.5s ease;
+        }
+        
+        /* 达成状态 */
+        .status-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .status-achieved {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-not-achieved {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        /* 每日总结 */
+        .summary-section {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .summary-title {
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 8px;
+        }
+        
+        .summary-content {
+            color: #7f8c8d;
+            font-style: italic;
+            line-height: 1.6;
+        }
+        
+        /* 无记录提示 */
+        .no-records {
+            text-align: center;
+            padding: 60px 20px;
+            color: #7f8c8d;
+            font-size: 18px;
+        }
+        
+        /* 详情链接 */
+        .view-details {
+            display: inline-block;
+            margin-top: 15px;
+            color: #4a6fa5;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .view-details:hover {
+            color: #3a5a80;
+            text-decoration: underline;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .status-badges {
+                justify-content: center;
+            }
+            
+            .date-title {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航栏 -->
+    <header class="header">
+        <h1>人性的弱点 - 最佳实践</h1>
+        <div class="nav-links">
+            <a href="{% url 'home' %}" class="home-link">首页</a>
+            <a href="{% url 'dashboard' %}">富兰克林美德</a>
+            <a href="{% url 'history' %}">美德历史</a>
+            <a href="{% url 'human_nature_dashboard' %}">最佳实践</a>
+              <a href="{% url 'human_nature_history' %}">历史记录</a>
+            <a href="{% url 'profile' %}">个人资料</a>
+            <form method="post" action="{% url 'logout' %}" class="logout-form">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">退出登录</button>
+            </form>
+        </div>
+    </header>
+    
+    <!-- 页面标题 -->
+    <h2 class="page-title">实践历史 - 最近30天</h2>
+    
+    <!-- 历史记录容器 -->
+    <div class="history-container">
+        {% if daily_stats %}
+            {% for stat in daily_stats %}
+            <div class="daily-record">
+                <div class="date-title">
+                    {{ stat.date|date:'Y年m月d日' }}
+                    <span class="progress-percentage">{{ stat.practice_rate|floatformat:1 }}%</span>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-header">
+                        <span class="progress-label">实践完成率</span>
+                        <span class="progress-percentage">{{ stat.practice_rate|floatformat:1 }}%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ stat.practice_rate }}%"></div>
+                    </div>
+                </div>
+                
+                {% if stat.summary %}
+                <div class="summary-section">
+                    <div class="summary-title">每日总结：</div>
+                    <div class="summary-content">{{ stat.summary }}</div>
+                </div>
+                {% endif %}
+                
+                <a href="{% url 'human_nature_dashboard' %}?date={{ stat.date|date:'Y-m-d' }}" class="view-details">查看详情 →</a>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-records">
+                暂无实践记录
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人成长实践平台</title>
+    <style>
+        /* 全局样式 */
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            background-image: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        /* 容器样式 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            margin: 0;
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            font-size: 20px;
+            margin-top: 15px;
+            opacity: 0.9;
+        }
+        
+        /* 卡片容器 */
+        .modules-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* 模块卡片样式 */
+        .module-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            width: calc(50% - 20px);
+            min-width: 300px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .module-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        /* 富兰克林模块样式 */
+        .franklin-module {
+            border-top: 5px solid #2ecc71;
+        }
+        
+        .franklin-module::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #2ecc71, #27ae60);
+        }
+        
+        /* 人性弱点模块样式 */
+        .human-nature-module {
+            border-top: 5px solid #3498db;
+        }
+        
+        .human-nature-module::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #3498db, #2980b9);
+        }
+        
+        /* 卡片标题 */
+        .module-title {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        /* 卡片内容 */
+        .module-content {
+            margin-bottom: 30px;
+            color: #555;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        /* 特点列表 */
+        .features-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+        
+        .feature-item {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 15px;
+            color: #666;
+        }
+        
+        .feature-item::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #2ecc71;
+            font-weight: bold;
+        }
+        
+        .human-nature-module .feature-item::before {
+            color: #3498db;
+        }
+        
+        /* 按钮样式 */
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #2ecc71;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        .btn:hover {
+            background: #27ae60;
+            transform: scale(1.05);
+        }
+        
+        .human-nature-module .btn {
+            background: #3498db;
+        }
+        
+        .human-nature-module .btn:hover {
+            background: #2980b9;
+        }
+        
+        /* 页脚样式 */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            header {
+                padding: 40px 20px;
+            }
+            
+            h1 {
+                font-size: 32px;
+            }
+            
+            .subtitle {
+                font-size: 16px;
+            }
+            
+            .module-card {
+                width: 100%;
+                padding: 30px;
+            }
+            
+            .module-title {
+                font-size: 24px;
+            }
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .module-card {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .franklin-module {
+            animation-delay: 0.2s;
+        }
+        
+        .human-nature-module {
+            animation-delay: 0.4s;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部区域 -->
+        <header>
+            <h1>个人成长实践平台</h1>
+            <p class="subtitle">通过系统记录与实践，培养美德，提升人际沟通能力</p>
+        </header>
+        
+        <!-- 模块卡片容器 -->
+        <div class="modules-container">
+            <!-- 富兰克林十三条美德模块 -->
+            <div class="module-card franklin-module">
+                <h2 class="module-title">富兰克林十三条美德</h2>
+                <div class="module-content">
+                    <p>本杰明·富兰克林的十三条美德是经典的个人道德修养体系，通过每日实践和记录，培养自律、诚信、谦逊等优秀品质。</p>
+                </div>
+                <ul class="features-list">
+                    <li class="feature-item">每日记录十三条美德实践情况</li>
+                    <li class="feature-item">跟踪美德培养进度和达成率</li>
+                    <li class="feature-item">添加每日总结和反思</li>
+                    <li class="feature-item">查看历史记录和进步趋势</li>
+                </ul>
+                <a href="{% url 'dashboard' %}" class="btn">开始实践</a>
+            </div>
+            
+            <!-- 人性的弱点最佳实践模块 -->
+            <div class="module-card human-nature-module">
+                <h2 class="module-title">人性的弱点最佳实践</h2>
+                <div class="module-content">
+                    <p>基于戴尔·卡耐基《人性的弱点》提炼的十五项人际沟通与处世技巧，帮助你更好地与他人相处，建立良好的人际关系。</p>
+                </div>
+                <ul class="features-list">
+                    <li class="feature-item">实践十五项人际交往最佳技巧</li>
+                    <li class="feature-item">记录每日实践情况和感受</li>
+                    <li class="feature-item">添加实践总结和改进计划</li>
+                    <li class="feature-item">追踪实践效果和个人成长</li>
+                </ul>
+                <a href="{% url 'human_nature_dashboard' %}" class="btn">开始实践</a>
+            </div>
+        </div>
+        
+        <!-- 页脚 -->
+        <footer>
+            <p>© 2025 个人成长实践平台 - 用科技助力个人成长</p>
+        </footer>
+    </div>
+</body>
+</html>
